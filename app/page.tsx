@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, Variants } from "framer-motion";
 
 const skills = [
   "React", "Next.js", "Node.js", "Express.js", "MongoDB", "Firebase",
@@ -77,12 +77,15 @@ const education = [
   },
 ];
 
-const sectionAnimation = {
+const sectionAnimation: Variants = {
   hidden: { opacity: 0, y: 80 },
   show: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.9, ease: "easeOut" },
+    transition: {
+      duration: 0.9,
+      ease: "easeOut",
+    },
   },
 };
 
@@ -127,38 +130,21 @@ export default function Home() {
         </h1>
 
         <div className="hidden md:flex gap-10 text-sm uppercase tracking-widest text-gray-400">
-          {["Home", "About", "Skills", "Projects", "Education", "Contact"].map(
-            (item) => (
-              <a
-                key={item}
-                href={`#${item.toLowerCase()}`}
-                className="hover:text-[#a855f7] transition"
-              >
-                {item}
-              </a>
-            )
-          )}
+          {["Home", "About", "Skills", "Projects", "Education", "Contact"].map((item) => (
+            <a key={item} href={`#${item.toLowerCase()}`} className="hover:text-[#a855f7] transition">
+              {item}
+            </a>
+          ))}
         </div>
       </nav>
 
-      <section
-        id="home"
-        className="min-h-screen flex items-center justify-center px-6 pt-20 relative z-10"
-      >
+      <section id="home" className="min-h-screen flex items-center justify-center px-6 pt-20 relative z-10">
         <div className="max-w-5xl mx-auto text-center">
-          <motion.p
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="text-5xl font-light text-gray-400 mb-6"
-          >
+          <motion.p initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} className="text-5xl font-light text-gray-400 mb-6">
             Hi There! 👋
           </motion.p>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="text-6xl md:text-8xl font-black tracking-tighter leading-none"
-          >
+          <motion.h1 initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} className="text-6xl md:text-8xl font-black tracking-tighter leading-none">
             I&apos;M{" "}
             <span className="bg-gradient-to-r from-[#e0bbff] via-[#a855f7] to-[#7c3aed] bg-clip-text text-transparent">
               KAVYA KANDE
@@ -174,52 +160,30 @@ export default function Home() {
           </motion.p>
 
           <motion.div className="mt-14 flex justify-center gap-6 flex-wrap relative z-20">
-            <a
-              href="#projects"
-              className="px-10 py-4 rounded-2xl bg-gradient-to-r from-[#a855f7] to-[#7c3aed] hover:brightness-110 text-white font-semibold text-lg transition shadow-lg"
-            >
+            <a href="#projects" className="px-10 py-4 rounded-2xl bg-gradient-to-r from-[#a855f7] to-[#7c3aed] hover:brightness-110 text-white font-semibold text-lg transition shadow-lg">
               View Projects
             </a>
 
-            <a
-              href="#contact"
-              className="px-10 py-4 rounded-2xl border-2 border-[#a855f7] hover:bg-[#a855f7]/10 transition text-lg font-semibold"
-            >
+            <a href="#contact" className="px-10 py-4 rounded-2xl border-2 border-[#a855f7] hover:bg-[#a855f7]/10 transition text-lg font-semibold">
               Contact Me
             </a>
           </motion.div>
         </div>
       </section>
 
-      <motion.section
-        id="about"
-        variants={sectionAnimation}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true }}
-        className="py-28 px-6 max-w-5xl mx-auto relative z-10"
-      >
+      <motion.section id="about" variants={sectionAnimation} initial="hidden" whileInView="show" viewport={{ once: true }} className="py-28 px-6 max-w-5xl mx-auto relative z-10">
         <h2 className="text-5xl font-bold text-center mb-10 text-[#a855f7]">
           About Me
         </h2>
 
         <div className="p-12 rounded-3xl bg-[#110a1a] border border-[#a855f7]/30 backdrop-blur-xl">
           <p className="text-lg text-gray-300 leading-relaxed">
-            I&apos;m Kavya Kande, a passionate Computer Science Engineering
-            student at Bhoj Reddy Engineering College for Women, Hyderabad. I
-            specialize in full-stack development and AI-powered applications.
+            I&apos;m Kavya Kande, a passionate Computer Science Engineering student at Bhoj Reddy Engineering College for Women, Hyderabad. I specialize in full-stack development and AI-powered applications.
           </p>
         </div>
       </motion.section>
 
-      <motion.section
-        id="skills"
-        variants={sectionAnimation}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true }}
-        className="py-28 px-6 max-w-5xl mx-auto relative z-10"
-      >
+      <motion.section id="skills" variants={sectionAnimation} initial="hidden" whileInView="show" viewport={{ once: true }} className="py-28 px-6 max-w-5xl mx-auto relative z-10">
         <h2 className="text-5xl font-bold text-center mb-12 text-[#a855f7]">
           Skills
         </h2>
@@ -241,12 +205,7 @@ export default function Home() {
       </motion.section>
 
       <section id="projects" className="py-28 px-6 max-w-6xl mx-auto relative z-10">
-        <motion.h2
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-5xl font-bold text-center mb-4 text-[#a855f7]"
-        >
+        <motion.h2 initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-5xl font-bold text-center mb-4 text-[#a855f7]">
           My Recent Works
         </motion.h2>
 
@@ -273,33 +232,21 @@ export default function Home() {
                 {project.desc}
               </p>
 
-              <p className="mt-6 text-sm text-[#c4b5fd]">{project.tech}</p>
+              <p className="mt-6 text-sm text-[#c4b5fd]">
+                {project.tech}
+              </p>
 
               <div className="mt-8 flex gap-4 relative z-20">
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1 py-3.5 text-center rounded-2xl border border-[#a855f7]/40 hover:bg-white/5 transition cursor-pointer"
-                >
+                <a href={project.github} target="_blank" rel="noopener noreferrer" className="flex-1 py-3.5 text-center rounded-2xl border border-[#a855f7]/40 hover:bg-white/5 transition cursor-pointer">
                   GitHub
                 </a>
 
                 {project.demo !== "#" ? (
-                  <a
-                    href={project.demo}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex-1 py-3.5 text-center rounded-2xl bg-gradient-to-r from-[#a855f7] to-[#7c3aed] text-white font-medium transition cursor-pointer"
-                  >
+                  <a href={project.demo} target="_blank" rel="noopener noreferrer" className="flex-1 py-3.5 text-center rounded-2xl bg-gradient-to-r from-[#a855f7] to-[#7c3aed] text-white font-medium transition cursor-pointer">
                     Live Demo
                   </a>
                 ) : (
-                  <button
-                    type="button"
-                    disabled
-                    className="flex-1 py-3.5 text-center rounded-2xl bg-gray-700/40 text-gray-500 cursor-not-allowed"
-                  >
+                  <button type="button" disabled className="flex-1 py-3.5 text-center rounded-2xl bg-gray-700/40 text-gray-500 cursor-not-allowed">
                     Demo Soon
                   </button>
                 )}
@@ -309,27 +256,14 @@ export default function Home() {
         </div>
       </section>
 
-      <motion.section
-        id="education"
-        variants={sectionAnimation}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true }}
-        className="py-28 px-6 max-w-5xl mx-auto relative z-10"
-      >
+      <motion.section id="education" variants={sectionAnimation} initial="hidden" whileInView="show" viewport={{ once: true }} className="py-28 px-6 max-w-5xl mx-auto relative z-10">
         <h2 className="text-5xl font-bold text-center mb-12 text-[#a855f7]">
           Education
         </h2>
 
         <div className="space-y-6">
           {education.map((edu, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, x: -60 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className="p-9 rounded-3xl bg-[#110a1a] border border-[#a855f7]/30 hover:border-[#a855f7] transition-all"
-            >
+            <motion.div key={i} initial={{ opacity: 0, x: -60 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="p-9 rounded-3xl bg-[#110a1a] border border-[#a855f7]/30 hover:border-[#a855f7] transition-all">
               <h3 className="text-2xl font-semibold">{edu.degree}</h3>
               <p className="text-gray-400 mt-3">{edu.institution}</p>
               <p className="text-[#a855f7] mt-4 font-medium text-xl">
@@ -340,14 +274,7 @@ export default function Home() {
         </div>
       </motion.section>
 
-      <motion.section
-        id="contact"
-        variants={sectionAnimation}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true }}
-        className="py-28 px-6 max-w-5xl mx-auto text-center relative z-10"
-      >
+      <motion.section id="contact" variants={sectionAnimation} initial="hidden" whileInView="show" viewport={{ once: true }} className="py-28 px-6 max-w-5xl mx-auto text-center relative z-10">
         <h2 className="text-5xl font-bold mb-8 text-[#a855f7]">
           Let&apos;s Connect
         </h2>
